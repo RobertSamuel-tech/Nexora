@@ -104,55 +104,89 @@ Owner-controlled fallback keeper for protocol liveness:
 ### Project Structure
 
 ```
-nexora-app/
-├── contracts/                    # Hardhat workspace
-│   ├── contracts/
-│   │   ├── StreamPay.sol
-│   │   ├── StreamFactory.sol
-│   │   └── StreamKeeper.sol
-│   ├── scripts/deploy.ts
-│   └── deployments/addresses.json
-└── src/                          # Next.js application
-    ├── app/
-    │   ├── page.tsx                  # Main dashboard
-    │   ├── create/page.tsx           # Stream creation
-    │   ├── analytics/page.tsx        # Protocol metrics & charts
-    │   ├── analytics/risk/           # Fraud risk dashboard
-    │   ├── templates/page.tsx        # Template browser
-    │   └── api/
-    │       ├── parse-stream/         # NLP parsing agent
-    │       ├── check-fraud/          # Fraud detection agent
-    │       ├── cashflow/             # Cashflow projection
-    │       └── treasury/             # Treasury optimization agent
-    ├── components/
-    │   ├── dashboard/                # Dashboard panels
-    │   │   ├── AIRecommendationsPanel.tsx
-    │   │   ├── IncomingStreams.tsx
-    │   │   ├── OutgoingStreams.tsx
-    │   │   ├── RiskMeter.tsx
-    │   │   ├── RoleSwitcher.tsx
-    │   │   ├── RunwayChart.tsx
-    │   │   ├── StreamTable.tsx
-    │   │   └── TreasuryOverview.tsx
-    │   ├── forms/CreateStreamForm.tsx
-    │   ├── layout/Header.tsx
-    │   └── ui/
-    ├── hooks/
-    │   ├── useStreamContract.ts
-    │   ├── useTemplates.ts
-    │   ├── useCashflow.ts
-    │   └── useTreasuryAgent.ts
-    ├── keeper/
-    │   ├── intelligent-keeper.ts     # Autonomous keeper agent
-    │   └── batch-optimizer.ts        # Profitability engine
-    └── lib/
-        ├── abis/                     # Contract ABIs
-        ├── contracts.ts              # Deployed addresses + chain config
-        ├── stream-fraud-detector.ts  # Local heuristics + Gemini fraud check
-        ├── ai/
-        │   ├── cashflow-predictor.ts
-        │   └── treasury-agent.ts
-        └── utils.ts
+Nexora/                               # Repo root
+├── README.md
+└── nexora-app/
+    ├── contracts/                    # Hardhat workspace
+    │   ├── contracts/
+    │   │   ├── StreamPay.sol         # Nexora Core Payroll Engine
+    │   │   ├── StreamFactory.sol     # Nexora Template Engine
+    │   │   └── StreamKeeper.sol      # Nexora Keeper Engine
+    │   ├── interfaces/
+    │   │   └── IStreamPay.sol
+    │   ├── deployments/
+    │   │   └── addresses.json        # Deployed contract addresses
+    │   ├── scripts/
+    │   │   ├── deploy.ts
+    │   │   ├── deploy.js
+    │   │   └── keeper-bot-somnia-testnet.js
+    │   ├── hardhat.config.ts
+    │   └── package.json
+    └── src/                          # Next.js application
+        ├── app/
+        │   ├── page.tsx                   # Main dashboard
+        │   ├── layout.tsx
+        │   ├── providers.tsx              # Wagmi + RainbowKit providers
+        │   ├── globals.css
+        │   ├── create/
+        │   │   └── page.tsx               # Stream creation
+        │   ├── analytics/
+        │   │   ├── page.tsx               # Protocol metrics & charts
+        │   │   └── risk/
+        │   │       └── page.tsx           # Fraud risk dashboard
+        │   ├── templates/
+        │   │   └── page.tsx               # Template browser
+        │   └── api/
+        │       ├── parse-stream/          # NLP parsing agent
+        │       ├── check-fraud/           # Fraud detection agent
+        │       ├── cashflow/              # Cashflow projection
+        │       └── treasury/              # Treasury optimization agent
+        ├── components/
+        │   ├── NLPStreamInput.tsx
+        │   ├── dashboard/
+        │   │   ├── AIRecommendationsPanel.tsx
+        │   │   ├── IncomingStreams.tsx
+        │   │   ├── OutgoingStreams.tsx
+        │   │   ├── RiskMeter.tsx
+        │   │   ├── RoleSwitcher.tsx
+        │   │   ├── RunwayChart.tsx
+        │   │   ├── StreamTable.tsx
+        │   │   └── TreasuryOverview.tsx
+        │   ├── forms/
+        │   │   └── CreateStreamForm.tsx
+        │   ├── layout/
+        │   │   ├── Header.tsx
+        │   │   └── StreamCard.tsx
+        │   └── ui/
+        │       ├── LiveStreamFlow.tsx
+        │       ├── badge.tsx
+        │       ├── button.tsx
+        │       ├── card.tsx
+        │       ├── input.tsx
+        │       └── label.tsx
+        ├── hooks/
+        │   ├── useStreamContract.ts
+        │   ├── useTemplates.ts
+        │   ├── useCashflow.ts
+        │   ├── useTheme.ts
+        │   └── useTreasuryAgent.ts
+        ├── keeper/
+        │   ├── intelligent-keeper.ts      # Autonomous keeper agent
+        │   └── batch-optimizer.ts         # Profitability engine
+        ├── lib/
+        │   ├── abis/
+        │   │   ├── StreamPay.ts
+        │   │   ├── StreamFactory.ts
+        │   │   └── StreamKeeper.ts
+        │   ├── ai/
+        │   │   ├── cashflow-predictor.ts
+        │   │   └── treasury-agent.ts
+        │   ├── contracts.ts               # Addresses + chain config
+        │   ├── stream-fraud-detector.ts   # Heuristics + Gemini fraud check
+        │   ├── db.ts
+        │   └── utils.ts
+        └── types/
+            └── index.ts
 ```
 
 ---
