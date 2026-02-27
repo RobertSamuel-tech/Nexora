@@ -32,8 +32,8 @@ Built on **Somnia Testnet** — a high-throughput, low-latency blockchain optimi
 
 ### Nexora Smart Contracts
 
-#### Nexora Core Payroll Engine (`StreamPay.sol`)
-> Deployed as `StreamPay.sol` — Nexora's core engine for real-time fund custody and stream lifecycle.
+#### Nexora Core Payroll Engine 
+> Nexora's core engine for real-time fund custody and stream lifecycle.
 
 Handles all fund custody and stream lifecycle:
 
@@ -48,7 +48,7 @@ batchUpdateStreams(streamIds[])
 
 ---
 
-#### Nexora Template Engine (`StreamFactory.sol`)
+#### Nexora Template Engine 
 Enables reusable stream configurations:
 
 ```solidity
@@ -61,7 +61,7 @@ createStreamFromTemplate(templateId, recipient)
 
 ---
 
-#### Nexora Keeper Engine (`StreamKeeper.sol`)
+#### Nexora Keeper Engine
 Owner-controlled fallback keeper for protocol liveness:
 
 **Contract Address:** `0x52dd3180486eecf923343b99c91e8a71403113fa`
